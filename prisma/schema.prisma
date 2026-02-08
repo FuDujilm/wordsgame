@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Word {
+  id        Int      @id @default(autoincrement())
+  english   String
+  chinese   String
+  level     String   @default("default")
+  createdAt DateTime @default(now())
+}
+
+model GameRecord {
+  id          Int      @id @default(autoincrement())
+  playerName  String
+  levelPlayed String
+  timeTaken   Int      // Seconds
+  completedAt DateTime @default(now())
+}
+
+model Student {
+  id        Int      @id @default(autoincrement())
+  studentId String   @unique // Added student ID
+  name      String
+  className String?
+  createdAt DateTime @default(now())
+  
+  // Composite unique constraint just in case, but studentId should be globally unique usually.
+  // But let's stick to studentId unique.
+}
