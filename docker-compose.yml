@@ -1,0 +1,35 @@
+version: '3'
+
+services:
+  app:
+    container_name: words-game-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    shm_size: '2gb' # Fix for Next.js "Bus error"
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@db:5432/wordsgame
+      - ADMIN_PASSWORD=admin123
+      # Generate a random string for production
+      - AUTH_SECRET=your_complex_secret_here
+    depends_on:
+      - db
+
+  db:
+    container_name: words-game-db
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=wordsgame
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:
